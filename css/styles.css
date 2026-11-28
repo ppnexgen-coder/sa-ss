@@ -520,6 +520,41 @@ button,
   font-size: 1.08rem;
 }
 
+.media-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+}
+
+.gallery-vertical {
+  grid-template-columns: 1fr;
+  max-width: 28rem;
+}
+
+.gallery-vertical figure {
+  aspect-ratio: 4 / 5;
+}
+
+.video-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 44rem;
+}
+
+.video-stack .video-card h3 {
+  margin: 0 0 0.2rem;
+}
+
+.video-stack .video-card p {
+  margin: 0 0 0.75rem;
+}
+
+.video-stack .video-frame {
+  margin-top: 0.15rem;
+}
+
 .term-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
