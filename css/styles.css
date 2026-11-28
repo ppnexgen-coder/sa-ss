@@ -527,6 +527,11 @@ button,
   margin-top: 1.4rem;
 }
 
+#photos,
+#videos {
+  scroll-margin-top: 6.5rem;
+}
+
 .gallery-vertical {
   grid-template-columns: 1fr;
   max-width: 28rem;
