@@ -20,7 +20,7 @@ Upload the folder contents (HTML, `css/`, `js/`, `assets/`) to any static host â
 | Page | Content |
 | --- | --- |
 | `index.html` | Hero, path overview, lineage, Navratan |
-| `about.html` | Society history & Maharajji |
+| `about.html` | Society history & Her Holiness Param Sant Chander Prabha Ji Maharaj |
 | `concept.html` | Teachings summary |
 | `navratan.html` | Nine jewels |
 | `glossary.html` | Spiritual terms |
