@@ -17,19 +17,22 @@
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
 
-  // Navratan child menu: tap to open on touch / small screens
-  document.querySelectorAll(".nav-links .has-sub > a").forEach((link) => {
+  const closeAllSubs = () => {
+    document.querySelectorAll(".nav-links .has-sub.is-open").forEach((el) => {
+      el.classList.remove("is-open");
+    });
+  };
+
+  // Touch / narrow screens: first tap opens Navratan children; outside tap closes.
+  document.querySelectorAll(".nav-links > .has-sub > a").forEach((link) => {
     link.addEventListener("click", (event) => {
       const parent = link.parentElement;
       if (!parent) return;
-      const isTouch = window.matchMedia("(hover: none), (max-width: 900px)").matches;
-      if (!isTouch) return;
-      // First tap opens submenu; second tap (when already open) follows the link.
+      const needsTap = window.matchMedia("(hover: none), (max-width: 900px)").matches;
+      if (!needsTap) return;
       if (!parent.classList.contains("is-open")) {
         event.preventDefault();
-        document.querySelectorAll(".nav-links .has-sub.is-open").forEach((el) => {
-          if (el !== parent) el.classList.remove("is-open");
-        });
+        closeAllSubs();
         parent.classList.add("is-open");
       }
     });
@@ -37,9 +40,7 @@
 
   document.addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) return;
-    if (event.target.closest(".nav-links .has-sub")) return;
-    document.querySelectorAll(".nav-links .has-sub.is-open").forEach((el) => {
-      el.classList.remove("is-open");
-    });
+    if (event.target.closest(".nav-links > .has-sub")) return;
+    closeAllSubs();
   });
 })();

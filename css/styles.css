@@ -165,11 +165,11 @@ button,
   background: var(--leaf);
 }
 
-.nav-links .has-sub {
+.nav-links > .has-sub {
   position: relative;
 }
 
-.nav-links .has-sub > a::after {
+.nav-links > .has-sub > a::after {
   content: "";
   display: inline-block;
   width: 0.35rem;
@@ -181,41 +181,45 @@ button,
   opacity: 0.7;
 }
 
-.nav-links .sub-menu {
-  display: none;
+.nav-links > .has-sub > .sub-menu {
   position: absolute;
-  top: calc(100% - 0.15rem);
+  top: calc(100% + 0.2rem);
   left: 0;
-  min-width: 13.5rem;
+  z-index: 80;
+  display: none;
+  min-width: 14rem;
   margin: 0;
-  padding: 0.45rem;
+  padding: 0.4rem;
   list-style: none;
-  background: rgba(251, 254, 251, 0.98);
-  border: 1px solid rgba(16, 40, 31, 0.1);
+  background: #fbfffb;
+  border: 1px solid rgba(16, 40, 31, 0.12);
   border-radius: 0.85rem;
-  box-shadow: 0 14px 34px rgba(16, 40, 31, 0.12);
-  z-index: 60;
+  box-shadow: 0 14px 34px rgba(16, 40, 31, 0.14);
 }
 
-.nav-links .has-sub:hover > .sub-menu,
-.nav-links .has-sub:focus-within > .sub-menu,
-.nav-links .has-sub.is-open > .sub-menu {
+.nav-links > .has-sub > .sub-menu > li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: none;
+  display: block;
+  width: 100%;
+}
+
+.nav-links > .has-sub:hover > .sub-menu,
+.nav-links > .has-sub:focus-within > .sub-menu,
+.nav-links > .has-sub.is-open > .sub-menu {
   display: block;
 }
 
-.nav-links .sub-menu a {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
+.nav-links > .has-sub > .sub-menu a {
+  display: block;
   width: 100%;
-  padding: 0.55rem 0.7rem;
+  box-sizing: border-box;
+  padding: 0.55rem 0.75rem;
   border-radius: 0.55rem;
   white-space: nowrap;
-}
-
-.nav-links .sub-menu .hi {
-  font-family: "Noto Sans Devanagari", var(--font-body);
-  min-width: 3.2rem;
+  font-family: "Noto Sans Devanagari", var(--font-body), sans-serif;
 }
 
 .jewel-pager {
@@ -964,20 +968,14 @@ a.jewel-card {
   }
 
   .nav-links {
-    flex-wrap: wrap;
-    overflow: visible;
+    overflow-x: auto;
+    overflow-y: visible;
   }
 
-  .nav-links .has-sub.is-open {
-    flex: 1 0 100%;
-  }
-
-  .nav-links .has-sub.is-open > .sub-menu {
-    position: static;
-    min-width: 0;
-    width: 100%;
-    margin-top: 0.25rem;
-    box-shadow: none;
+  .nav-links > .has-sub > .sub-menu {
+    position: absolute;
+    left: 0;
+    right: auto;
   }
 
   .jewel-pager {
