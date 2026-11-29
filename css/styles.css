@@ -418,11 +418,17 @@ button,
   background: rgba(251, 254, 251, 0.9);
   color: var(--ink);
   text-decoration: none;
+  cursor: pointer;
 }
 
-.jewel-toc a:hover {
+.jewel-toc a:hover,
+.jewel-toc a:focus-visible {
   border-color: var(--leaf);
   color: var(--leaf-deep, var(--leaf));
+}
+
+.jewel-full {
+  scroll-margin-top: 6.5rem;
 }
 
 .jewel-stack {

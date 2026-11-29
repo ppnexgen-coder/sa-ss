@@ -16,4 +16,27 @@
   } else {
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
+
+  // Make in-page jump links land on visible content under the sticky header.
+  const showHashTarget = () => {
+    const id = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.classList.add("is-visible");
+    target.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+  };
+
+  window.addEventListener("hashchange", showHashTarget);
+  showHashTarget();
+
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      const id = decodeURIComponent(link.getAttribute("href").slice(1));
+      const target = document.getElementById(id);
+      if (!target) return;
+      target.classList.add("is-visible");
+      target.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+    });
+  });
 })();
