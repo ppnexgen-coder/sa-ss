@@ -827,6 +827,29 @@ a.jewel-card {
   font-size: 0.92rem;
 }
 
+.ashram-gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 1.75rem;
+}
+
+.ashram-gallery figure {
+  margin: 0;
+}
+
+.ashram-gallery .ashram-hero-shot,
+.ashram-gallery figure {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.ashram-gallery figcaption {
+  margin-top: 0.65rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
 .ashram-figure {
   margin: 0 0 1.75rem;
 }
