@@ -815,6 +815,43 @@ a.jewel-card {
   text-underline-offset: 0.18em;
 }
 
+.contact-note {
+  margin: 1rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.contact-tag {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.ashram-figure {
+  margin: 0 0 1.75rem;
+}
+
+.ashram-map {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid rgba(16, 40, 31, 0.08);
+  background: var(--mist);
+  aspect-ratio: 16 / 9;
+}
+
+.ashram-map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.ashram-figure figcaption {
+  margin-top: 0.7rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
 .cta-band {
   margin: 1rem auto 4rem;
   width: min(100% - 2rem, var(--max));
