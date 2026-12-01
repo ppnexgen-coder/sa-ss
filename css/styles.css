@@ -859,7 +859,8 @@ a.jewel-card {
   overflow: hidden;
   border: 1px solid rgba(16, 40, 31, 0.08);
   background: var(--mist);
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 21 / 9;
+  max-height: 14rem;
 }
 
 .ashram-map iframe {
